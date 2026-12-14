@@ -1,0 +1,353 @@
+{
+  "id": "quantsmith-funding-hosted-v1",
+  "title": "Secured funding and liquidity — Synthetic preview",
+  "surface": "dashboard",
+  "status": "fixture",
+  "generatedAt": "2026-11-27T22:00:00Z",
+  "buildStatus": "complete",
+  "filters": [
+    {
+      "id": "date",
+      "label": "Observation window",
+      "field": "date",
+      "type": "date",
+      "mode": "through",
+      "defaultValue": "all",
+      "queryIds": [
+        "rates",
+        "spreads",
+        "stress",
+        "balances"
+      ]
+    }
+  ],
+  "queries": {
+    "rates": {
+      "rows": [
+        {
+          "date": "2026-11-23",
+          "SOFR (%)": 4.1,
+          "EFFR (%)": 3.95,
+          "IORB (%)": 3.9,
+          "TGCR (%)": 4.02,
+          "OBFR (%)": 3.94
+        },
+        {
+          "date": "2026-11-24",
+          "SOFR (%)": 4.11,
+          "EFFR (%)": 3.96,
+          "IORB (%)": 3.9,
+          "TGCR (%)": 4.05,
+          "OBFR (%)": 3.95
+        },
+        {
+          "date": "2026-11-25",
+          "SOFR (%)": 4.14,
+          "EFFR (%)": 3.96,
+          "IORB (%)": 3.9,
+          "TGCR (%)": 4.06,
+          "OBFR (%)": null
+        },
+        {
+          "date": "2026-11-26",
+          "SOFR (%)": 4.16,
+          "EFFR (%)": 3.97,
+          "IORB (%)": 3.9,
+          "TGCR (%)": 4.07,
+          "OBFR (%)": 3.96
+        },
+        {
+          "date": "2026-11-27",
+          "SOFR (%)": 4.23,
+          "EFFR (%)": 4.01,
+          "IORB (%)": 3.9,
+          "TGCR (%)": 4.13,
+          "OBFR (%)": 3.99
+        }
+      ],
+      "source": {
+        "label": "Daily funding reference rates",
+        "classification": "synthetic",
+        "files": [
+          "FactFundingTape.parquet"
+        ],
+        "links": [],
+        "metricDefinitions": [
+          {
+            "label": "Funding reference rates",
+            "definition": "Individual daily secured and unsecured market references in percent."
+          }
+        ],
+        "evidenceFlow": [
+          {
+            "title": "Pinned export",
+            "detail": "synthetic-funding-pilot-standard · 2026-11-27T22:00:00Z"
+          },
+          {
+            "title": "Validate snapshot",
+            "detail": "Check the manifest, column types, keys and units using the shared funding validator."
+          }
+        ]
+      }
+    },
+    "spreads": {
+      "rows": [
+        {
+          "date": "2026-11-23",
+          "SOFR–EFFR": 15.0,
+          "SOFR–IORB": 20.0,
+          "EFFR–IORB": 5.0,
+          "SOFR–TGCR": 8.0
+        },
+        {
+          "date": "2026-11-24",
+          "SOFR–EFFR": 15.0,
+          "SOFR–IORB": 21.0,
+          "EFFR–IORB": 6.0,
+          "SOFR–TGCR": 6.0
+        },
+        {
+          "date": "2026-11-25",
+          "SOFR–EFFR": 18.0,
+          "SOFR–IORB": 24.0,
+          "EFFR–IORB": 6.0,
+          "SOFR–TGCR": 8.0
+        },
+        {
+          "date": "2026-11-26",
+          "SOFR–EFFR": 19.0,
+          "SOFR–IORB": 26.0,
+          "EFFR–IORB": 7.0,
+          "SOFR–TGCR": 9.0
+        },
+        {
+          "date": "2026-11-27",
+          "SOFR–EFFR": 22.0,
+          "SOFR–IORB": 33.0,
+          "EFFR–IORB": 11.0,
+          "SOFR–TGCR": 10.0
+        }
+      ],
+      "source": {
+        "label": "Daily funding spreads",
+        "classification": "synthetic",
+        "files": [
+          "FactFundingTape.parquet"
+        ],
+        "links": [],
+        "metricDefinitions": [
+          {
+            "label": "Funding spreads (bps)",
+            "definition": "Difference between the two named reference rates, expressed in basis points.",
+            "formula": "source spread (percentage points) × 100"
+          }
+        ],
+        "evidenceFlow": [
+          {
+            "title": "Pinned export",
+            "detail": "synthetic-funding-pilot-standard · 2026-11-27T22:00:00Z"
+          },
+          {
+            "title": "Validate snapshot",
+            "detail": "Check the manifest, column types, keys and units using the shared funding validator."
+          }
+        ]
+      }
+    },
+    "stress": {
+      "rows": [
+        {
+          "date": "2026-11-23",
+          "score": 52.0,
+          "components": 3,
+          "composite_z": 0.25,
+          "fedwire_session": "Business day"
+        },
+        {
+          "date": "2026-11-24",
+          "score": 55.0,
+          "components": 3,
+          "composite_z": 0.5,
+          "fedwire_session": "Business day"
+        },
+        {
+          "date": "2026-11-25",
+          "score": null,
+          "components": null,
+          "composite_z": null,
+          "fedwire_session": "Business day"
+        },
+        {
+          "date": "2026-11-26",
+          "score": 61.0,
+          "components": 3,
+          "composite_z": 0.8,
+          "fedwire_session": "Holiday"
+        },
+        {
+          "date": "2026-11-27",
+          "score": 69.0,
+          "components": 3,
+          "composite_z": 1.25,
+          "fedwire_session": "Business day"
+        }
+      ],
+      "source": {
+        "label": "Funding stress and Fedwire coverage",
+        "classification": "synthetic",
+        "files": [
+          "FactFundingStress.parquet",
+          "DimFedwire.parquet"
+        ],
+        "links": [],
+        "metricDefinitions": [
+          {
+            "label": "Funding stress score",
+            "definition": "Published 0–100 composite for days with all three inputs. Missing days stay blank."
+          }
+        ],
+        "evidenceFlow": [
+          {
+            "title": "Pinned export",
+            "detail": "synthetic-funding-pilot-standard · 2026-11-27T22:00:00Z"
+          },
+          {
+            "title": "Validate snapshot",
+            "detail": "Check the manifest, column types, keys and units using the shared funding validator."
+          }
+        ]
+      }
+    },
+    "balances": {
+      "rows": [
+        {
+          "date": "2026-11-23",
+          "FED_ASSETS": 6513000.0,
+          "RESERVES": 3041000.0,
+          "TGA": 744500.0,
+          "ON_RRP": 155.0
+        },
+        {
+          "date": "2026-11-24",
+          "FED_ASSETS": 6516500.0,
+          "RESERVES": 3034700.0,
+          "TGA": 751700.0,
+          "ON_RRP": 142.0
+        },
+        {
+          "date": "2026-11-25",
+          "FED_ASSETS": 6520000.0,
+          "RESERVES": 3028400.0,
+          "TGA": 758900.0,
+          "ON_RRP": 129.0
+        },
+        {
+          "date": "2026-11-26",
+          "FED_ASSETS": 6523500.0,
+          "RESERVES": 3022100.0,
+          "TGA": 766100.0,
+          "ON_RRP": 116.0
+        },
+        {
+          "date": "2026-11-27",
+          "FED_ASSETS": 6527000.0,
+          "RESERVES": 3015800.0,
+          "TGA": 773300.0,
+          "ON_RRP": 103.0
+        }
+      ],
+      "source": {
+        "label": "Daily liquidity balances",
+        "classification": "synthetic",
+        "files": [
+          "FactFundingTape.parquet"
+        ],
+        "links": [],
+        "metricDefinitions": [
+          {
+            "label": "Liquidity stocks",
+            "definition": "Observed levels in the source units. Each series retains its own axis."
+          }
+        ],
+        "evidenceFlow": [
+          {
+            "title": "Pinned export",
+            "detail": "synthetic-funding-pilot-standard · 2026-11-27T22:00:00Z"
+          },
+          {
+            "title": "Validate snapshot",
+            "detail": "Check the manifest, column types, keys and units using the shared funding validator."
+          }
+        ]
+      }
+    },
+    "board": {
+      "rows": [
+        {
+          "series": "SOFR",
+          "name": "SOFR",
+          "date": "2026-11-27",
+          "rate": 4.23,
+          "change": 7.0,
+          "staleness": 0
+        },
+        {
+          "series": "EFFR",
+          "name": "Effective federal funds",
+          "date": "2026-11-27",
+          "rate": 4.01,
+          "change": 4.0,
+          "staleness": 0
+        },
+        {
+          "series": "IORB",
+          "name": "Interest on reserve balances",
+          "date": "2026-11-27",
+          "rate": 3.9,
+          "change": 0.0,
+          "staleness": 0
+        },
+        {
+          "series": "OBFR",
+          "name": "Overnight bank funding",
+          "date": "2026-11-27",
+          "rate": 3.99,
+          "change": 3.0,
+          "staleness": 0
+        },
+        {
+          "series": "TGCRRATE",
+          "name": "Tri-party general collateral",
+          "date": "2026-11-27",
+          "rate": 4.13,
+          "change": 6.0,
+          "staleness": 0
+        }
+      ],
+      "source": {
+        "label": "Latest benchmark snapshot",
+        "classification": "synthetic",
+        "files": [
+          "FactBenchmark.parquet"
+        ],
+        "links": [],
+        "metricDefinitions": [
+          {
+            "label": "Latest benchmark readings",
+            "definition": "Latest reading per reference, with its own observation date and source change in basis points."
+          }
+        ],
+        "evidenceFlow": [
+          {
+            "title": "Pinned export",
+            "detail": "synthetic-funding-pilot-standard · 2026-11-27T22:00:00Z"
+          },
+          {
+            "title": "Validate snapshot",
+            "detail": "Check the manifest, column types, keys and units using the shared funding validator."
+          }
+        ]
+      }
+    }
+  }
+}
